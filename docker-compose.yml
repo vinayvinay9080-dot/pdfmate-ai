@@ -1,0 +1,14 @@
+services:
+  pdfmate:
+    build: .
+    container_name: pdfmate-ai
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - pdfmate-data:/app/data
+
+volumes:
+  pdfmate-data:

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PDFMate AI by Vinay — WhatsApp PDF Editor</title>
+  <meta name="description" content="Send a PDF on WhatsApp, tell AI what to change, and receive the edited PDF back." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-mark">P</span>
+      <span>PDFMate <strong>AI</strong></span>
+    </a>
+    <nav>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#editor">Editor</a>
+      <a href="#documents">Documents</a>
+      <a href="#how">How it works</a>
+    </nav>
+    <button id="themeToggle" class="icon-button" aria-label="Toggle theme">☀️</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">👑 Built by Vinay • WhatsApp-first AI document editor</span>
+        <h1>Send PDF.<br />Tell AI the change.<br /><span>Get it back.</span></h1>
+        <p>
+          Summarize, translate, correct, compress, convert and edit PDFs in
+          normal language — directly from WhatsApp or this dashboard.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#editor">Edit a PDF now</a>
+          <a class="button ghost" href="#how">See how it works</a>
+        </div>
+        <div class="trust-row">
+          <span>🔐 Original preserved</span>
+          <span>⚡ Fast processing</span>
+          <span>🌍 Multi-language</span>
+        </div>
+      </div>
+
+      <div class="phone-card" aria-label="WhatsApp conversation preview">
+        <div class="phone-header">
+          <span class="avatar">P</span>
+          <div><strong>PDFMate AI</strong><small>online</small></div>
+          <span class="verified">✓</span>
+        </div>
+        <div class="chat">
+          <div class="bubble user file">📄 assignment.pdf<small>12 pages • PDF</small></div>
+          <div class="bubble bot">✅ Received your PDF. What should I do?</div>
+          <div class="bubble user">Correct grammar and summarize it</div>
+          <div class="bubble bot">⏳ Working on your PDF...</div>
+          <div class="bubble bot file">📄 assignment-corrected.pdf<small>Tap to download</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Live dashboard</span>
+          <h2>Your document command center</h2>
+        </div>
+        <button id="refreshButton" class="button ghost">Refresh</button>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-icon">📄</span>
+          <strong id="statProcessed">0</strong>
+          <p>PDFs processed</p>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon">👥</span>
+          <strong id="statUsers">0</strong>
+          <p>Active users</p>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon">⬇️</span>
+          <strong id="statDownloads">0</strong>
+          <p>Downloads</p>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon">💬</span>
+          <strong id="statWhatsapp">Checking</strong>
+          <p>WhatsApp status</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="editor" class="section editor-grid">
+      <article class="panel upload-panel">
+        <span class="eyebrow">Try it here</span>
+        <h2>Edit a PDF</h2>
+        <p>Upload a PDF and write your instruction in normal language.</p>
+
+        <label id="dropZone" class="drop-zone" for="pdfInput">
+          <span class="upload-icon">⬆️</span>
+          <strong>Drop your PDF here</strong>
+          <small>or click to browse</small>
+          <input id="pdfInput" type="file" accept="application/pdf" hidden />
+        </label>
+        <p id="selectedFile" class="selected-file">No file selected</p>
+
+        <label class="field-label" for="instruction">What should PDFMate do?</label>
+        <textarea id="instruction" rows="3" placeholder="Example: Summarize this PDF"></textarea>
+
+        <div class="quick-actions">
+          <button data-instruction="Summarize this PDF">Summarize</button>
+          <button data-instruction="Correct spelling and grammar">Correct grammar</button>
+          <button data-instruction="Compress this PDF">Compress</button>
+          <button data-instruction="Convert to Word">PDF to Word</button>
+          <button data-instruction="Extract tables">Extract tables</button>
+          <button data-instruction="Translate to Hindi">Translate to Hindi</button>
+        </div>
+
+        <button id="processButton" class="button primary wide">Process PDF</button>
+        <div id="processResult" class="result" role="status"></div>
+      </article>
+
+      <article class="panel">
+        <span class="eyebrow">Recent activity</span>
+        <h2>Latest jobs</h2>
+        <div id="jobsList" class="list empty">No jobs yet. Process your first PDF.</div>
+      </article>
+    </section>
+
+    <section id="documents" class="section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Library</span>
+          <h2>Recent documents</h2>
+        </div>
+      </div>
+      <div class="panel">
+        <div id="documentsList" class="list empty">No documents uploaded yet.</div>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Simple by design</span>
+          <h2>How PDFMate works</h2>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <article><span>1</span><h3>Send a PDF</h3><p>Send any PDF to the PDFMate WhatsApp number.</p></article>
+        <article><span>2</span><h3>Tell AI the change</h3><p>Write naturally: “Remove page 2” or “Translate to Hindi”.</p></article>
+        <article><span>3</span><h3>Receive the new file</h3><p>PDFMate processes it and sends the edited file back automatically.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>PDFMate AI</strong>
+    <span>Built by Vinay • B.Tech CSE, CMR University</span>
+    <a href="https://github.com/vinayvinay9080-dot" target="_blank" rel="noreferrer">GitHub</a>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
